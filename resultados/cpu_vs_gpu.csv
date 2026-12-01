@@ -1,0 +1,2 @@
+modelo,dispositivo,textos,segundos,ms_por_texto
+TF-IDF + regresión logística (modelo final),CPU,256,0.04544558700001744,0.17752182421881813

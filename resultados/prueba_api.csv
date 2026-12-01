@@ -1,0 +1,4 @@
+texto,estado,etiqueta,probabilidad_ofensivo,ms_ida_y_vuelta
+You are a stupid idiot.,ok,Ofensivo,0.9963,74.34185299996443
+Thank you for your help. Have a wonderful day!,ok,No ofensivo,0.1062,65.22107500001084
+"Hola, buenos días a todos",no_evaluable,,,69.34320499999558
