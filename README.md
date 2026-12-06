@@ -65,7 +65,7 @@ python app.py                                         # interfaz en http://127.0
 - **Interfaz web:** se escribe un texto en inglés y se pulsa *Clasificar*. La aplicación muestra la decisión, la puntuación de la clase ofensiva, el umbral, cuántas palabras reconoció el modelo y la respuesta en JSON.
 - **Textos sin vocabulario conocido** (por ejemplo, en español): la app responde «no evaluable» en lugar de inventar una etiqueta.
 - **Casos dudosos:** si la puntuación cae en la zona de duda alrededor del umbral, la app responde «Dudoso: requiere revisión humana» e indica hacia qué clase se inclina el modelo (en el JSON: `decision`, `etiqueta` y `requiere_revision`).
-- **API:** Gradio expone una API automáticamente (liga «Use via API» al pie de la app). Desde Python:
+- **API:** Gradio expone una API automáticamente (liga «Use via API», o «Usar vía API» si el navegador está en español, al pie de la app). Desde Python:
 
 ```python
 from gradio_client import Client
@@ -89,7 +89,11 @@ Valores de la ejecución que acompaña a esta carpeta; el notebook los regenera 
 
 **Zona de duda** (0.46 a 0.56, elegida con predicciones fuera de muestra del entrenamiento): en la prueba cae ahí el 13.1% de los tweets; dentro de la zona la exactitud es 0.571, frente a 0.789 fuera de ella. La app marca esos casos como «Dudoso» y recomienda revisión humana.
 
-**Rendimiento:** modelo de 1.3 MB, carga en 0.13 s y latencia mediana de 1.3 ms por solicitud en inferencia local; unos 5 000 textos por segundo en lotes de 1000. La comparación CPU vs GPU con DistilBERT está en `resultados/cpu_vs_gpu.csv` y la prueba de la API, en `resultados/prueba_api.csv`.
+**Rendimiento** (medido en la sesión de Colab, en CPU): modelo de 1.3 MB, carga en 0.22 s, latencia mediana de 2.6 ms por solicitud y unos 2 700 textos por segundo en lotes de 1000. A través del enlace público, una llamada completa a la API tardó 723 ms (mediana de 10 llamadas).
+
+**CPU vs GPU** (256 tweets de la prueba): el modelo final tarda 0.28 ms por texto en CPU; DistilBERT, usado solo para inferencia y sin ajuste fino, tarda 53.3 ms en CPU y 1.6 ms en GPU Tesla T4. El modelo final no necesita GPU para responder en tiempo real.
+
+Detalles en `resultados/rendimiento.csv`, `resultados/cpu_vs_gpu.csv` y `resultados/prueba_api.csv`.
 
 ## Limitaciones y uso responsable
 

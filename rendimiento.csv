@@ -1,0 +1,19 @@
+prueba,indicador,valor,unidad
+carga,tamaño del archivo,1.3194,MB
+carga,tiempo medio de carga,0.2245,s
+latencia por solicitud,media,2.6707,ms
+latencia por solicitud,mediana,2.6321,ms
+latencia por solicitud,p95,3.0642,ms
+latencia por solicitud,p99,3.5248,ms
+lote,textos por segundo (lote de 1),355.1692,textos/s
+lote,textos por segundo (lote de 10),1526.3341,textos/s
+lote,textos por segundo (lote de 100),2108.2736,textos/s
+lote,textos por segundo (lote de 1000),2729.9235,textos/s
+concurrencia,solicitudes por segundo (1 usuarios),387.4554,sol/s
+concurrencia,latencia p95 (1 usuarios),3.0546,ms
+concurrencia,solicitudes por segundo (4 usuarios),373.3857,sol/s
+concurrencia,latencia p95 (4 usuarios),30.1024,ms
+concurrencia,solicitudes por segundo (8 usuarios),375.4672,sol/s
+concurrencia,latencia p95 (8 usuarios),70.9776,ms
+api extremo a extremo,mediana (10 llamadas),723.1711,ms
+api extremo a extremo,máximo (10 llamadas),774.0661,ms
