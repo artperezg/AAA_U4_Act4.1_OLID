@@ -1,4 +1,0 @@
-modelo,dispositivo,textos,segundos,ms_por_texto
-TF-IDF + regresión logística (modelo final),CPU,256,0.07197566799999322,0.2811549531249735
-"DistilBERT (inferencia, sin ajuste fino)",CPU,256,13.655872583000018,53.34325227734382
-"DistilBERT (inferencia, sin ajuste fino)",GPU (Tesla T4),256,0.4090539669999771,1.5978670585936605
