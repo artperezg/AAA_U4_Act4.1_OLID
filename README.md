@@ -64,13 +64,14 @@ python app.py                                         # interfaz en http://127.0
 
 - **Interfaz web:** se escribe un texto en inglés y se pulsa *Clasificar*. La aplicación muestra la decisión, la puntuación de la clase ofensiva, el umbral, cuántas palabras reconoció el modelo y la respuesta en JSON.
 - **Textos sin vocabulario conocido** (por ejemplo, en español): la app responde «no evaluable» en lugar de inventar una etiqueta.
+- **Casos dudosos:** si la puntuación cae en la zona de duda alrededor del umbral, la app responde «Dudoso: requiere revisión humana» e indica hacia qué clase se inclina el modelo (en el JSON: `decision`, `etiqueta` y `requiere_revision`).
 - **API:** Gradio expone una API automáticamente (liga «Use via API» al pie de la app). Desde Python:
 
 ```python
 from gradio_client import Client
 cliente = Client("https://xxxxxxxx.gradio.live")   # enlace público, o "http://127.0.0.1:7860" en local
 puntuacion, decision, respuesta = cliente.predict("You are a stupid idiot.", api_name="/clasificar")
-print(respuesta)   # {'estado': 'ok', 'etiqueta': 'Ofensivo', 'probabilidad_ofensivo': ..., 'umbral': ...}
+print(respuesta)   # {'estado': 'ok', 'decision': 'Ofensivo', 'etiqueta': 'Ofensivo', 'requiere_revision': False, ...}
 ```
 
 ## Resultados principales
@@ -86,12 +87,14 @@ Valores de la ejecución que acompaña a esta carpeta; el notebook los regenera 
 
 **Modelo final en el conjunto de prueba** (2640 tweets, umbral 0.51 elegido sin usar la prueba): F1-macro **0.725** · exactitud 0.761 · precisión (ofensivo) 0.652 · recall (ofensivo) 0.600 · ROC-AUC 0.802.
 
-**Rendimiento:** modelo de 1.3 MB, carga en 0.11 s y latencia mediana de 1.1 ms por solicitud en inferencia local; unos 6 000 textos por segundo en lotes de 1000. La comparación CPU vs GPU con DistilBERT está en `resultados/cpu_vs_gpu.csv` y la prueba de la API, en `resultados/prueba_api.csv`.
+**Zona de duda** (0.46 a 0.56, elegida con predicciones fuera de muestra del entrenamiento): en la prueba cae ahí el 13.1% de los tweets; dentro de la zona la exactitud es 0.571, frente a 0.789 fuera de ella. La app marca esos casos como «Dudoso» y recomienda revisión humana.
+
+**Rendimiento:** modelo de 1.3 MB, carga en 0.13 s y latencia mediana de 1.3 ms por solicitud en inferencia local; unos 5 000 textos por segundo en lotes de 1000. La comparación CPU vs GPU con DistilBERT está en `resultados/cpu_vs_gpu.csv` y la prueba de la API, en `resultados/prueba_api.csv`.
 
 ## Limitaciones y uso responsable
 
 - Solo funciona con **inglés** y con el estilo de Twitter de 2019.
-- Se apoya en palabras y fragmentos de palabras: no entiende ironía ni contexto. Un desacuerdo respetuoso puede quedar cerca del umbral.
+- Se apoya en palabras y fragmentos de palabras: no entiende ironía ni contexto. Una frase inocente puede quedar cerca del umbral porque comparte fragmentos con insultos; por eso existe la zona de duda.
 - Hereda los sesgos del dataset, por ejemplo asociar temas políticos con ofensa. Debe usarse como apoyo a la revisión humana.
 - El enlace público es accesible para cualquiera que lo tenga: no debe escribirse información personal en la demostración.
 

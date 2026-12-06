@@ -11,7 +11,6 @@ Este archivo cumple dos funciones:
    predicción). El notebook de entrenamiento importa estas mismas funciones, de modo
    que entrenamiento y despliegue usan exactamente el mismo preprocesamiento.
 2. Al ejecutarse con ``python app.py`` levanta la interfaz web de Gradio.
-   Hugging Face Spaces lo ejecuta de la misma forma.
 
 Uso educativo: el modelo no debe usarse para tomar decisiones automáticas sobre personas.
 """
@@ -70,17 +69,26 @@ def predecir(texto: str, artefacto: dict | None = None) -> dict:
     """Clasifica un texto y devuelve una respuesta estructurada (lista para JSON).
 
     Estados posibles:
-    - ``ok``: se emitió una etiqueta (puede incluir una advertencia).
+    - ``ok``: el modelo calculó una puntuación (puede incluir una advertencia).
     - ``no_evaluable``: el texto no contiene ninguna palabra conocida por el modelo
       (por ejemplo, está en otro idioma); se evita así que el modelo responda solo
       con su sesgo, que fue el problema de la práctica 2.2.
     - ``error``: entrada vacía o demasiado larga.
+
+    Con estado ``ok``, ``etiqueta`` es la clase hacia la que se inclina el modelo según
+    el umbral, y ``decision`` es lo que se muestra al usuario: la misma etiqueta o, si la
+    puntuación cae en la zona de duda alrededor del umbral, «Dudoso» con
+    ``requiere_revision=True``. En esa zona el modelo acierta poco, así que el caso se
+    deja a revisión humana en lugar de etiquetarlo (clasificación con opción de rechazo).
     """
     artefacto = artefacto or cargar_artefacto()
     pipeline, umbral = artefacto["pipeline"], float(artefacto["umbral"])
+    zona = artefacto.get("zona_duda")          # {'inferior': .., 'superior': .., 'margen': ..}
     respuesta = {
-        "estado": "error", "etiqueta": None, "probabilidad_ofensivo": None,
-        "umbral": umbral, "palabras_reconocidas": 0, "palabras_totales": 0,
+        "estado": "error", "decision": None, "etiqueta": None, "requiere_revision": False,
+        "probabilidad_ofensivo": None, "umbral": umbral,
+        "zona_duda": [zona["inferior"], zona["superior"]] if zona else None,
+        "palabras_reconocidas": 0, "palabras_totales": 0,
         "cobertura": None, "advertencia": "", "mensaje": "",
     }
 
@@ -104,9 +112,13 @@ def predecir(texto: str, artefacto: dict | None = None) -> dict:
         return respuesta
 
     probabilidad = float(pipeline.predict_proba([limpio])[0, 1])
+    etiqueta = "Ofensivo" if probabilidad >= umbral else "No ofensivo"
+    en_zona = bool(zona) and zona["inferior"] <= probabilidad < zona["superior"]
     respuesta.update(
         estado="ok",
-        etiqueta="Ofensivo" if probabilidad >= umbral else "No ofensivo",
+        decision="Dudoso" if en_zona else etiqueta,
+        etiqueta=etiqueta,
+        requiere_revision=en_zona,
         probabilidad_ofensivo=round(probabilidad, 4),
     )
     if cobertura < COBERTURA_MINIMA:
@@ -123,13 +135,24 @@ def clasificar_para_interfaz(texto: str):
         return None, f"### {icono} {r['mensaje']}", r
 
     p = r["probabilidad_ofensivo"]
-    puntuaciones = {"Ofensivo": p, "No ofensivo": round(1 - p, 4)}
-    icono = "🔴" if r["etiqueta"] == "Ofensivo" else "🟢"
-    detalle = [
-        f"### {icono} Decisión: **{r['etiqueta']}**",
-        f"- Puntuación de clase ofensiva: **{p:.1%}** (umbral de decisión: {r['umbral']:.2f})",
-        f"- Palabras reconocidas: {r['palabras_reconocidas']} de {r['palabras_totales']}",
-    ]
+    if r["requiere_revision"]:
+        inferior, superior = r["zona_duda"]
+        puntuaciones = "Dudoso: requiere revisión humana"
+        detalle = [
+            "### 🟡 Decisión: **Dudoso, requiere revisión humana**",
+            f"- Se inclina a: **{r['etiqueta']}**, con puntuación de clase ofensiva de **{p:.1%}** "
+            f"(umbral de decisión: {r['umbral']:.2f})",
+            f"- La puntuación cae en la zona de duda ({inferior:.2f} a {superior:.2f}), donde el modelo "
+            "acierta poco; conviene que lo revise una persona.",
+        ]
+    else:
+        puntuaciones = {"Ofensivo": p, "No ofensivo": round(1 - p, 4)}
+        icono = "🔴" if r["etiqueta"] == "Ofensivo" else "🟢"
+        detalle = [
+            f"### {icono} Decisión: **{r['etiqueta']}**",
+            f"- Puntuación de clase ofensiva: **{p:.1%}** (umbral de decisión: {r['umbral']:.2f})",
+        ]
+    detalle.append(f"- Palabras reconocidas: {r['palabras_reconocidas']} de {r['palabras_totales']}")
     if r["advertencia"]:
         detalle.append(f"- ⚠️ {r['advertencia']}")
     return puntuaciones, "\n".join(detalle), r
@@ -138,6 +161,7 @@ def clasificar_para_interfaz(texto: str):
 EJEMPLOS = [
     "Thank you for your help. Have a wonderful day!",
     "I completely disagree with your opinion.",
+    "My father doesn't like to live in a big city",
     "You are a stupid idiot.",
     "Shut up, nobody cares about your dumb opinion.",
     "Hola, buenos días a todos",
@@ -151,9 +175,11 @@ def construir_interfaz():
     artefacto = cargar_artefacto()
     metricas = artefacto.get("metricas_test", {})
     f1 = metricas.get("f1_macro")
+    zona = artefacto.get("zona_duda")
     resumen_modelo = (
         f"**Modelo:** {artefacto.get('nombre_modelo', 'Pipeline TF-IDF')} · "
         f"**Umbral:** {float(artefacto['umbral']):.2f}"
+        + (f" · **Zona de duda:** {zona['inferior']:.2f} a {zona['superior']:.2f}" if zona else "")
         + (f" · **F1-macro en prueba:** {f1:.3f}" if f1 is not None else "")
         + f" · **Entrenado:** {artefacto.get('fecha_entrenamiento', 's/f')}"
     )
@@ -162,7 +188,8 @@ def construir_interfaz():
         gr.Markdown(
             "# Detector de lenguaje ofensivo en tweets\n"
             "Clasifica un texto **en inglés** como *Ofensivo* o *No ofensivo*. El modelo se entrenó "
-            "con el dataset OLID (OffensEval 2019).\n\n"
+            "con el dataset OLID (OffensEval 2019). Si la puntuación queda muy cerca del umbral, "
+            "la app responde *Dudoso* y recomienda revisión humana.\n\n"
             "Es un prototipo académico de la Unidad 4 (Aprendizaje Automático Avanzado, TecNM Virtual). "
             "La puntuación no es una certeza y **no debe usarse para tomar decisiones automáticas sobre personas**."
         )

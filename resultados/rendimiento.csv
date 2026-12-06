@@ -1,19 +1,19 @@
 prueba,indicador,valor,unidad
-carga,tamaño del archivo,1.3114,MB
-carga,tiempo medio de carga,0.1116,s
-latencia por solicitud,media,1.4774,ms
-latencia por solicitud,mediana,1.4236,ms
-latencia por solicitud,p95,1.7492,ms
-latencia por solicitud,p99,2.657,ms
-lote,textos por segundo (lote de 1),671.5011,textos/s
-lote,textos por segundo (lote de 10),2664.2273,textos/s
-lote,textos por segundo (lote de 100),5617.6567,textos/s
-lote,textos por segundo (lote de 1000),7218.9765,textos/s
-concurrencia,solicitudes por segundo (1 usuarios),572.5366,sol/s
-concurrencia,latencia p95 (1 usuarios),2.2635,ms
-concurrencia,solicitudes por segundo (4 usuarios),506.0076,sol/s
-concurrencia,latencia p95 (4 usuarios),35.0169,ms
-concurrencia,solicitudes por segundo (8 usuarios),511.6886,sol/s
-concurrencia,latencia p95 (8 usuarios),67.0051,ms
-api extremo a extremo,mediana (10 llamadas),69.6656,ms
-api extremo a extremo,máximo (10 llamadas),78.1924,ms
+carga,tamaño del archivo,1.3115,MB
+carga,tiempo medio de carga,0.1332,s
+latencia por solicitud,media,1.3309,ms
+latencia por solicitud,mediana,1.2607,ms
+latencia por solicitud,p95,1.557,ms
+latencia por solicitud,p99,2.9285,ms
+lote,textos por segundo (lote de 1),623.01,textos/s
+lote,textos por segundo (lote de 10),2847.0193,textos/s
+lote,textos por segundo (lote de 100),4793.0732,textos/s
+lote,textos por segundo (lote de 1000),5030.8104,textos/s
+concurrencia,solicitudes por segundo (1 usuarios),525.4566,sol/s
+concurrencia,latencia p95 (1 usuarios),2.5808,ms
+concurrencia,solicitudes por segundo (4 usuarios),428.4032,sol/s
+concurrencia,latencia p95 (4 usuarios),40.0796,ms
+concurrencia,solicitudes por segundo (8 usuarios),430.85,sol/s
+concurrencia,latencia p95 (8 usuarios),75.3217,ms
+api extremo a extremo,mediana (10 llamadas),70.0411,ms
+api extremo a extremo,máximo (10 llamadas),76.1014,ms
