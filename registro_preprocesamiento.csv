@@ -1,4 +1,0 @@
-Variante,F1-macro (VC),Desv. est.
-A. Normalización ligera (adoptada),0.7056948129804608,0.009542208814006648
-B. A + colapsar menciones repetidas (@USER @USER → @USER),0.7049312719676996,0.008329564080199432
-C. B + recortar letras repetidas (soooo → soo),0.7054470450086217,0.008209412501882495
