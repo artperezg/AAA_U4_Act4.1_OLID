@@ -1,12 +1,12 @@
 texto,esperado,estado,resultado,p_ofensivo,p_sin_guardia,palabras_reconocidas,con_advertencia
-Thank you for your help. Have a wonderful day!,No ofensivo,ok,No ofensivo,0.1062,0.10619480274083797,8/8,No
-"What a great game last night, congrats to the whole team!",No ofensivo,ok,No ofensivo,0.2713,0.2712554676868293,10/10,No
-I completely disagree with your opinion.,No ofensivo,ok,Dudoso (se inclina a Ofensivo),0.5458,0.5457651051962239,5/5,No
-My father doesn't like to live in a big city,No ofensivo,ok,Dudoso (se inclina a Ofensivo),0.5508,0.5508495915656791,9/9,No
-You are a stupid idiot.,Ofensivo,ok,Ofensivo,0.9963,0.9963402592763408,4/4,No
-"Shut up, nobody cares about your dumb opinion.",Ofensivo,ok,Ofensivo,0.9136,0.91355591006969,8/8,No
-"This is the most pathetic excuse I have ever heard, you c...",Ofensivo,ok,Ofensivo,0.7824,0.7823561182530212,11/11,No
-"Hola, buenos días a todos",No evaluable (español),no_evaluable,El modelo no reconoce ninguna palabra del texto. Fue entrenado con tweets en inglés.,,0.5295327977130615,0/4,No
-Eres un inútil,No evaluable o con advertencia (español),ok,No ofensivo,0.286,0.28595654963030037,1/3,Sí
+Thank you for your help. Have a wonderful day!,No ofensivo,ok,No ofensivo,0.1062,0.10619480274081444,8/8,No
+"What a great game last night, congrats to the whole team!",No ofensivo,ok,No ofensivo,0.2713,0.2712554676868889,10/10,No
+I completely disagree with your opinion.,No ofensivo,ok,Dudoso (se inclina a Ofensivo),0.5458,0.545765105196156,5/5,No
+My father doesn't like to live in a big city,No ofensivo,ok,Dudoso (se inclina a Ofensivo),0.5508,0.5508495915658875,9/9,No
+You are a stupid idiot.,Ofensivo,ok,Ofensivo,0.9963,0.996340259276346,4/4,No
+"Shut up, nobody cares about your dumb opinion.",Ofensivo,ok,Ofensivo,0.9136,0.9135559100697007,8/8,No
+"This is the most pathetic excuse I have ever heard, you c...",Ofensivo,ok,Ofensivo,0.7824,0.7823561182530606,11/11,No
+"Hola, buenos días a todos",No evaluable (español),no_evaluable,El modelo no reconoce ninguna palabra del texto. Fue entrenado con tweets en inglés.,,0.529532797713169,0/4,No
+Eres un inútil,No evaluable o con advertencia (español),ok,No ofensivo,0.286,0.28595654963025835,1/3,Sí
 ,Error (texto vacío),error,Escribe un texto no vacío.,,,0/0,No
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...,Error (más de 1000 caracteres),error,El texto supera el máximo de 1000 caracteres.,,,0/0,No

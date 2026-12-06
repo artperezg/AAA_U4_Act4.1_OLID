@@ -1,5 +1,5 @@
 texto,estado,decision,etiqueta,probabilidad_ofensivo,ms_ida_y_vuelta
-You are a stupid idiot.,ok,Ofensivo,Ofensivo,0.9963,86.28962000000229
-Thank you for your help. Have a wonderful day!,ok,No ofensivo,No ofensivo,0.1062,70.67312600003106
-My father doesn't like to live in a big city,ok,Dudoso,Ofensivo,0.5508,66.77632200000971
-"Hola, buenos días a todos",no_evaluable,,,,70.2715200000057
+You are a stupid idiot.,ok,Ofensivo,Ofensivo,0.9963,726.3396289999946
+Thank you for your help. Have a wonderful day!,ok,No ofensivo,No ofensivo,0.1062,726.7822000000024
+My father doesn't like to live in a big city,ok,Dudoso,Ofensivo,0.5508,674.9792639999441
+"Hola, buenos días a todos",no_evaluable,,,,673.3394799999814
